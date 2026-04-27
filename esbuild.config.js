@@ -1,0 +1,18 @@
+import esbuildServe from "esbuild-serve";
+
+esbuildServe({
+  entryPoints: ["src/index.tsx"],
+  bundle: true,
+  minify: true,
+  sourcemap: true,
+  outfile: "public/bundle.js",
+  define:{
+    "process.env.NODE_ENV": '"development"',
+    'process.env.Debug': 'false'
+  }
+},
+{
+    port: 3005,
+    root: "public",
+}
+);
